@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merry Christmas & Tulsi Pujan Diwas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            /* Thandi raat aur barf wala background gradient */
+            background: radial-gradient(circle at top, #1b2735 0%, #090a0f 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            color: #fff;
+        }
+
+        /* Chaand (Moon) */
+        .moon {
+            position: absolute;
+            top: 40px;
+            right: 60px;
+            width: 80px;
+            height: 80px;
+            background: #fdfd96;
+            border-radius: 50%;
+            box-shadow: 0 0 40px #fdfd96, 0 0 80px #ffffff;
+            z-index: 1;
+        }
+
+        /* Udta hua Santa Claus */
+        .santa {
+            position: absolute;
+            top: 12%;
+            left: -250px;
+            font-size: 40px;
+            white-space: nowrap;
+            z-index: 2;
+            animation: flySanta 18s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
+        }
+
+        @keyframes flySanta {
+            0% { left: -250px; transform: translateY(0px); }
+            25% { transform: translateY(-15px); }
+            50% { transform: translateY(10px); }
+            75% { transform: translateY(-15px); }
+            100% { left: 110%; transform: translateY(0px); }
+        }
+
+        /* Zameen par Barf (Snow Ground) */
+        .snow-ground {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 110px;
+            background: linear-gradient(to top, #dbe9f4, #ffffff);
+            border-top-left-radius: 50% 25px;
+            border-top-right-radius: 50% 25px;
+            z-index: 3;
+            box-shadow: 0 -5px 25px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Background mein Ghar aur Ped */
+        .scenery {
+            position: absolute;
+            bottom: 85px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding: 0 5%;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .house-group {
+            display: flex;
+            align-items: flex-end;
+            gap: 15px;
+        }
+
+        .house {
+            font-size: 95px;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.8));
+        }
+
+        .tree {
+            font-size: 80px;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.6));
+        }
+
+        .tulsi-corner {
+            text-align: center;
+            font-size: 75px;
+            filter: drop-shadow(0 0 15px rgba(255, 165, 0, 0.7));
+        }
+
+        /* Main Greeting Card */
+        .card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 25px;
+            padding: 35px 40px;
+            max-width: 650px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+            animation: floatCard 4s ease-in-out infinite;
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .christmas-title {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: #ff4d4d;
+            text-shadow: 0 0 15px rgba(255, 77, 77, 0.8), 2px 2px 4px #000;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .sub-text {
+            font-size: 1.05rem;
+            color: #e0f7fa;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(to right, transparent, #ffd700, transparent);
+            margin: 20px 0;
+        }
+
+        .tulsi-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #ffd700;
+            text-shadow: 0 0 12px rgba(255, 215, 0, 0.7), 1px 1px 3px #000;
+            margin-bottom: 12px;
+        }
+
+        .tulsi-wish {
+            font-size: 1.05rem;
+            color: #fff8dc;
+            line-height: 1.6;
+            background: rgba(255, 165, 0, 0.15);
+            padding: 15px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .diya {
+            display: inline-block;
+            animation: flicker 1.5s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1); opacity: 0.9; }
+            100% { transform: scale(1.15); opacity: 1; }
+        }
+
+        /* Girte hue Gifts aur Snowflakes */
+        .falling-item {
+            position: absolute;
+            top: -60px;
+            user-select: none;
+            pointer-events: none;
+            z-index: 6;
+            animation: fall linear forwards;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-60px) rotate(0deg);
+                opacity: 1;
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .christmas-title { font-size: 2rem; }
+            .tulsi-title { font-size: 1.5rem; }
+            .house { font-size: 65px; }
+            .tree, .tulsi-corner { font-size: 55px; }
+            .card { padding: 25px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Chaand -->
+    <div class="moon"></div>
+
+    <!-- Udta hua Santa -->
+    <div class="santa">🎅🦌🦌🛷 ✨</div>
+
+    <!-- Main Greeting Card -->
+    <div class="card">
+        <div class="christmas-title">🎄 Merry Christmas! 🎅</div>
+        <p class="sub-text">
+            Is thandi aur khubsurat raat mein Santa aapki zindagi ko khushiyon, pyaar aur dher saare tohfon se bhar de!
+        </p>
+
+        <div class="divider"></div>
+
+        <div class="tulsi-title"><span class="diya">🪔</span> तुलसी पूजन दिवस की शुभकामनाएं <span class="diya">🌿</span></div>
+        <div class="tulsi-wish">
+            "जिस घर में तुलसी का वास होता है, वहाँ सुख, शांति और समृद्धि का निवास होता है।"<br>
+            <strong>तुलसी पूजन दिवस की आपको और आपके पूरे परिवार को हार्दिक शुभकामनाएं! 🙏✨</strong>
+        </div>
+    </div>
+
+    <!-- Neeche ka Scene (Ghar, Ped aur Tulsi Ji) -->
+    <div class="scenery">
+        <div class="house-group">
+            <div class="tree">🌲</div>
+            <div class="house">🏡</div>
+            <div class="tree">🎄</div>
+        </div>
+        <div class="tulsi-corner">
+            🪴🪔
+        </div>
+    </div>
+
+    <!-- Barf ki Zameen -->
+    <div class="snow-ground"></div>
+
+    <!-- Gifts aur Snowfall Animation ke liye Script -->
+    <script>
+        const gifts = ['🎁', '🎀', '🧸', '🍫', '🍬', '🔔', '⭐', '🧦'];
+        const snowflakes = ['❄️', '❅', '❆', '•'];
+
+        function createFallingElement() {
+            const el = document.createElement('div');
+            el.classList.add('falling-item');
+
+            // 35% chance gift girne ka, 65% chance barf (snow) girne ka
+            const isGift = Math.random() < 0.35;
+
+            if (isGift) {
+                el.innerText = gifts[Math.floor(Math.random() * gifts.length)];
+                el.style.fontSize = (Math.random() * 18 + 22) + 'px'; // Bada size gifts ke liye
+                el.style.animationDuration = (Math.random() * 3 + 4) + 's'; // 4-7 sec
+            } else {
+                el.innerText = snowflakes[Math.floor(Math.random() * snowflakes.length)];
+                el.style.color = '#ffffff';
+                el.style.fontSize = (Math.random() * 14 + 10) + 'px';
+                el.style.opacity = Math.random() * 0.7 + 0.3;
+                el.style.animationDuration = (Math.random() * 4 + 3) + 's'; // 3-7 sec
+            }
+
+            el.style.left = Math.random() * 100 + 'vw';
+            document.body.appendChild(el);
+
+            // Screen se bahar jaane ke baad element remove karein
+            setTimeout(() => {
+                el.remove();
+            }, 7500);
+        }
+
+        // Har 180 milliseconds mein naya gift ya barf giregi
+        setInterval(createFallingElement, 180);
+    </script>
+
+</body>
+</html>
